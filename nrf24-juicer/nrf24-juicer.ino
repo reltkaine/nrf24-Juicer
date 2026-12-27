@@ -7,10 +7,8 @@ RF24 radio(15, 4); //10 for CE, 9 for CSN
 BTLE btle(&radio);
 #include "spam_device.h"
 void setup() {
-  SPI.begin();
+  SPI.begin(); // default spi
   radio.begin();
-  pinMode(5, OUTPUT);
-  digitalWrite(5, 1);
   Serial.begin(9600);
   while (!Serial) { }
   Serial.println("NRF24 - JUICER");
