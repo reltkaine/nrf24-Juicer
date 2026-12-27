@@ -8,11 +8,11 @@
 
 
 /*
- *  Edited by Ruvic1012gmail.com for NRF24 - JUICER Dec 27 2006
- * 
- * 
- * 
- * 
+    Edited by Ruvic1012gmail.com for NRF24 - JUICER Dec 27 2006
+
+
+
+
 */
 
 #include "BTLE.h"
@@ -156,16 +156,16 @@ void BTLE::Device_TYPE() {
   } else if (adv_type_choice == 3)
   {
     buffer.device_type = 0x54;
-  }else if (adv_type_choice == 4)
+  } else if (adv_type_choice == 4)
   {
-    buffer.device_type = 0x50;
-  }else if (adv_type_choice == 5)
+    buffer.device_type = 0x51;
+  } else if (adv_type_choice == 5)
   {
-    buffer.device_type = 0x40;
-  } else 
+    buffer.device_type = 0x41;
+  } else
   {
-    buffer.device_type = 0x00;
-  } 
+    buffer.device_type = 0x01;
+  }
 
 
 }
@@ -189,11 +189,11 @@ void BTLE::Mac_Address_Rand()
 
 }
 
-void BTLE::flag_ble(  uint8_t flags) 
+void BTLE::flag_ble(  uint8_t flags)
 {
-  uint8_t flag[]={flags};
+  uint8_t flag[] = {flags};
   addChunk(0x01, sizeof(flag), &flag);
-  
+
 }
 
 
@@ -214,7 +214,7 @@ void BTLE::preparePacket() {
 
   buffer.pl_size = 6; //including MAC
 
- if (strlen(name) > 0) {
+  if (strlen(name) > 0) {
     addChunk(0x09, strlen(name), name);
     uint8_t uuid_t[] = {0x0D, 0x18};
   }
