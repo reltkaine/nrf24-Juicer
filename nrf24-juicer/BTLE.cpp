@@ -142,7 +142,7 @@ bool BTLE::advertise( uint8_t data_type, void* buf, uint8_t buflen ) {
 }
 void BTLE::Device_TYPE() {
 
-  int adv_type_choice = random(3);
+  int adv_type_choice = random(6);
   if (adv_type_choice == 0)
   {
     buffer.device_type = 0x04;
@@ -153,10 +153,19 @@ void BTLE::Device_TYPE() {
   } else if (adv_type_choice == 2)
   {
     buffer.device_type = 0xF4;
-  } else
+  } else if (adv_type_choice == 3)
   {
     buffer.device_type = 0x54;
-  }
+  }else if (adv_type_choice == 4)
+  {
+    buffer.device_type = 0x50;
+  }else if (adv_type_choice == 5)
+  {
+    buffer.device_type = 0x40;
+  } else 
+  {
+    buffer.device_type = 0x00;
+  } 
 
 
 }
